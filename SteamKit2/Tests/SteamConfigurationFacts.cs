@@ -214,6 +214,9 @@ namespace Tests
 
         class CustomServerListProvider : IServerListProvider
         {
+            DateTime IServerListProvider.LastServerListRefresh
+                => throw new NotImplementedException();
+
             Task<IEnumerable<ServerRecord>> IServerListProvider.FetchServerListAsync()
                 => throw new NotImplementedException();
 
